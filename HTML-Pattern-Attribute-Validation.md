@@ -20,10 +20,17 @@
   type="text"
 
   <!--
-    The maximum total length is 320.
-    We need to consider 2 patterns.
-      - Every local-part chars are 1 byte in UTF-8: `{64 ascii chars}@{189 ascii chars}`  -> 320 chars in UTF-8, 320 chars in UTF-16
-      - Every local-part chars are 3 byte in UTF-8: `{64 3-byte chars}@{127 ascii chars}` -> 320 chars in UTF-8, 192 chars in UTF-16
+    The maximum total "bytes" in UTF-8: 320
+    The maximum total "length" in UTF-16: 254
+    The maximum local-part "length" in UTF-16: 64
+
+    We need to consider 3 patterns. 
+    (4-byte chars in UTF-8 are surrogate pair in UTF-16)
+
+      - Every local-part chars are 1-byte in UTF-8: `{64 ascii chars}@{189 ascii chars}`  -> 320 chars in UTF-8, 320 chars in UTF-16
+      - Every local-part chars are 3-byte in UTF-8: `{64 3-byte chars}@{127 ascii chars}` -> 320 chars in UTF-8, 192 chars in UTF-16
+      - Every local-part chars are 4-byte in UTF-8: `{32 4-byte chars}@{191 ascii chars}` -> 320 chars in UTF-8, 255 chars in UTF-16
+
     When you accept ascii chars, use "320" as maxlength.
     When you accept unicode chars, use "192" as maxlength.
   -->
