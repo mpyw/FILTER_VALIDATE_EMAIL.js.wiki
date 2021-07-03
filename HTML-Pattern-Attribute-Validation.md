@@ -53,7 +53,7 @@ function generateAttribute(bool $unicode = true, $version = 'latest'): string
         $unicode ? 'unicode' : 'ascii'
     ));
 
-    if (!preg_match('#^var _default = /(.*)/[a-z];$#im', $content, $match)) {
+    if (!preg_match('#^var _default = /(.*)/[a-z]+;$#im', $content, $match)) {
         throw new \RuntimeException('Invalid Response.');
     }
 
